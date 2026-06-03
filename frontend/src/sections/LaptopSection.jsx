@@ -11,7 +11,7 @@ const iframeDocument = `<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <style>
 *{box-sizing:border-box;scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}html,body{margin:0;min-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}body{background:#090909;color:#f7efe2;font-family:Inter,Arial,sans-serif}
-.hero{min-height:100vh;padding:42px;background:radial-gradient(circle at top right,#2f7faa55,transparent 35%),#090909}
+.hero{min-height:100vh;padding:42px;background:radial-gradient(circle at top right,rgba(0,164,179,.34),transparent 35%),#090909}
 .tag{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#8bd8ff}.title{font-size:clamp(42px,8vw,86px);line-height:.9;margin:22px 0;letter-spacing:-.04em}
 .grid{display:grid;gap:14px;margin-top:34px}.card{border:1px solid #ffffff1c;background:#ffffff0d;border-radius:18px;padding:20px;backdrop-filter:blur(14px)}
 .light{min-height:84vh;background:#f3eadc;color:#111;padding:42px}.light h2{font-size:54px;line-height:.92;margin:0 0 20px}.pill{display:inline-block;border:1px solid currentColor;border-radius:99px;padding:10px 16px;margin:6px 6px 0 0}

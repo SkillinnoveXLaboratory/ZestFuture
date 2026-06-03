@@ -63,10 +63,25 @@ const HERO_HTML = `<!DOCTYPE html>
     .brand {
       text-decoration: none;
       color: #f4ecdf;
-      display: grid;
-      gap: 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-weight: 700;
       letter-spacing: 0.08em;
+    }
+
+    .brand-mark {
+      width: clamp(34px, 4vw, 48px);
+      aspect-ratio: 1;
+      display: block;
+      object-fit: contain;
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
     }
 
     .brand small {
@@ -170,9 +185,51 @@ const HERO_HTML = `<!DOCTYPE html>
       letter-spacing: 0.1em;
       text-transform: uppercase;
       font-size: 11px;
-      background: rgba(255, 255, 255, 0.09);
+      background: linear-gradient(90deg, rgba(13, 163, 179, 0.22), rgba(10, 197, 158, 0.16), rgba(85, 213, 64, 0.2));
+      border-color: rgba(10, 197, 158, 0.34);
       backdrop-filter: blur(2px);
       pointer-events: auto;
+    }
+
+    @media (max-width: 720px) {
+      .nav-bar {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 14px 16px;
+      }
+
+      .brand {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+        max-width: 48vw;
+      }
+
+      .brand-mark {
+        width: 34px;
+      }
+
+      .brand-copy {
+        margin-left: 0;
+      }
+
+      .brand small {
+        font-size: 10px;
+        line-height: 1.1;
+      }
+
+      .nav-links {
+        flex: 1;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        max-width: 46vw;
+        text-align: right;
+      }
+
+      .nav-links a {
+        line-height: 1.2;
+      }
     }
 
     @keyframes pulse {
@@ -184,7 +241,10 @@ const HERO_HTML = `<!DOCTYPE html>
 <body>
   <div class="hero-overlay">
     <div class="nav-bar">
-      <a class="brand" href="#top"><span>ZF</span><small>ZEST FUTURE LTD</small></a>
+      <a class="brand" href="#top">
+        <img class="brand-mark" src="/Logo.svg" alt="Zest Future LTD" />
+        <span class="brand-copy"><small>ZEST FUTURE LTD</small></span>
+      </a>
       <div class="nav-links">
         <a href="#systems">Systems</a>
         <a href="#project">Project</a>
@@ -213,7 +273,7 @@ const HERO_HTML = `<!DOCTYPE html>
   <script>
     const canvas = document.getElementById("webgl-canvas");
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x030408, 0.035);
+    scene.fog = new THREE.FogExp2(0x00a4b3, 0.028);
 
     const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
     camera.position.set(0, 0, 10.7);
@@ -223,12 +283,12 @@ const HERO_HTML = `<!DOCTYPE html>
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-    const ambientLight = new THREE.AmbientLight(0x203040, 1.2);
+    const ambientLight = new THREE.AmbientLight(0x0ac59e, 1.15);
     scene.add(ambientLight);
-    const mainLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    const mainLight = new THREE.DirectionalLight(0x00a4b3, 2.5);
     mainLight.position.set(5, 10, 7);
     scene.add(mainLight);
-    const rimLight = new THREE.DirectionalLight(0x44aaff, 4.0);
+    const rimLight = new THREE.DirectionalLight(0x0da3b3, 4.0);
     rimLight.position.set(-8, -2, -5);
     scene.add(rimLight);
 
@@ -246,7 +306,7 @@ const HERO_HTML = `<!DOCTYPE html>
 
     const earthMaterial = new THREE.MeshPhysicalMaterial({
       map: realEarthMap,
-      color: 0x88b0ff,
+      color: 0x00a4b3,
       metalness: 0.1,
       roughness: 0.3,
       transmission: 0.45,
@@ -590,7 +650,7 @@ export default function Hero() {
       style={{
         minHeight: "180vh",
         background:
-          "radial-gradient(circle at 50% 42%, rgba(68, 170, 255, 0.24), transparent 30rem), linear-gradient(180deg, #08203a 0%, #0a2f56 58%, #0c3f73 100%)",
+          "radial-gradient(circle at 50% 42%, rgba(13, 163, 179, 0.28), transparent 28rem), radial-gradient(circle at 18% 14%, rgba(10, 197, 158, 0.18), transparent 18rem), linear-gradient(180deg, #0da3b3 0%, #0ac59e 52%, #55d540 100%)",
       }}
     >
       <iframe

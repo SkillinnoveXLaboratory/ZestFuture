@@ -470,8 +470,8 @@ main {
   place-items: center;
   padding: clamp(32px, 5vw, 58px) clamp(18px, 5vw, 72px);
   background:
-    radial-gradient(circle at 50% 20%, rgba(0, 100, 255, 0.16), transparent 30rem),
-    linear-gradient(180deg, #001f3f 0%, #003366 88%);
+    radial-gradient(circle at 50% 20%, rgba(0, 164, 179, 0.18), transparent 30rem),
+    linear-gradient(180deg, #00a4b3 0%, #007f8d 88%);
   color: var(--cream);
   overflow: hidden;
 }
@@ -3029,6 +3029,9 @@ main {
   .laptop-section {
     min-height: 100svh;
     padding: 24px 14px;
+    background:
+      radial-gradient(circle at 50% 20%, rgba(0, 164, 179, 0.18), transparent 30rem),
+      linear-gradient(180deg, #00a4b3 0%, #007f8d 88%);
   }
 
   .laptop-section__copy {
